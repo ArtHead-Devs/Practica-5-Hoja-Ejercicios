@@ -60,13 +60,17 @@ En equipos ARM, el fichero es `muscle-aarch64.v5.3`.
 
 1. Clona el repositorio y entra en la carpeta.
 2. Instala las dependencias con `uv sync`.
-3. Crea un fichero `.env` en la raíz (está en `.gitignore`) con la ruta del ejecutable:
+3. Crea un fichero `.env` en la raíz (está en `.gitignore`) con la ruta del ejecutable y tu correo:
 
    ```
    MUSCLE_EXE=C:/dev/BIOINFORMATICA/muscle/muscle-win64.v5.3.exe
+   ENTREZ_EMAIL=tu_correo@ejemplo.com
    ```
 
    En Linux, por ejemplo `MUSCLE_EXE=/home/tu_usuario/muscle/muscle`.
+
+   El correo solo hace falta para volver a descargar las secuencias, porque el NCBI exige identificarse en las consultas de Entrez.
+
 4. Abre `ejercicios.ipynb` con el kernel de `.venv`, o ejecútalo entero con:
 
    ```bash
@@ -81,7 +85,7 @@ Los alineamientos están incluidos en `resultados/`. Si ya existen, MUSCLE no se
 - **UPGMA de Biopython.** `DistanceTreeConstructor.upgma` promedia las distancias de dos grupos sin ponderar por su tamaño, así que en realidad calcula WPGMA. scikit-learn (`linkage="average"`) sí hace UPGMA. El cuaderno lo comprueba con scipy.
 - **Alturas.** scipy y scikit-learn representan cada unión a la altura de la distancia entre grupos; Biopython, a la mitad.
 - **NJ.** Se enraíza con la levadura como grupo externo.
-- **Hipermutado.** Semilla fija (`random.Random(42)`): 29 de 105 posiciones cambiadas.
+- **Hipermutado.** Semilla fija (`random.seed(42)`): 29 de 105 posiciones cambiadas.
 
 ## Resultados principales
 
