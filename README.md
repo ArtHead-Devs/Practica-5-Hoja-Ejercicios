@@ -11,7 +11,7 @@ Resolución de la Hoja de Ejercicios 4 de la asignatura **Bioinformática en lab
 
 | Ejercicio | Tema | Qué hace |
 |---|---|---|
-| 1 | Hojas y árboles | Lee un árbol newick inventado (especies A-G), saca nodos, ramas, clados, ancestros comunes y distancias, y modifica nombres, longitudes y colores. |
+| 1 | Hojas y árboles | Lee un árbol newick inventado (especies A-G), saca nodos, ramas, clados y ancestros comunes, y modifica nombres, longitudes y colores. |
 | 2 | UPGMA | Alinea el citocromo c de 8 especies con MUSCLE, calcula distancias (identidad y BLOSUM62), construye árboles UPGMA y un dendrograma con scikit-learn. |
 | 3 | UPGMA frente a NJ | Añade un ratón hipermutado (27.6 % de posiciones) y compara los árboles UPGMA y NJ. |
 
@@ -20,7 +20,7 @@ Resolución de la Hoja de Ejercicios 4 de la asignatura **Bioinformática en lab
 ```
 .
 ├── datos/                Entradas: árbol newick (ejercicio 1) y FASTA de 8 y 9 especies
-├── resultados/           Alineamientos de MUSCLE y árboles (newick y phyloXML)
+├── resultados/           Alineamientos de MUSCLE
 ├── T05 - ... Hoja de Ejercicios 4 (pub).pdf   Enunciado
 ├── ejercicios.ipynb      Cuaderno con la resolución
 ├── pyproject.toml        Dependencias
@@ -32,7 +32,7 @@ Resolución de la Hoja de Ejercicios 4 de la asignatura **Bioinformática en lab
 - Python 3.12 o superior.
 - [uv](https://docs.astral.sh/uv/) como gestor de entornos y dependencias.
 - Dependencias (en `pyproject.toml`): `biopython`, `pandas`, `numpy`, `matplotlib`, `scipy`, `scikit-learn` y `python-dotenv`. Para el cuaderno, `ipykernel`, `nbconvert` y `nbformat` (grupo de desarrollo).
-- MUSCLE 5.3, solo para repetir los alineamientos.
+- MUSCLE 5.3.
 - Conexión a internet solo si se borra el FASTA de 8 especies y hay que volver a descargarlo de UniProt.
 
 ## Instalación de MUSCLE
@@ -77,12 +77,12 @@ En equipos ARM, el fichero es `muscle-aarch64.v5.3`.
    uv run jupyter nbconvert --to notebook --execute --inplace ejercicios.ipynb
    ```
 
-Los alineamientos están incluidos en `resultados/`. Si ya existen, MUSCLE no se vuelve a ejecutar. Para repetir uno, borra su fichero.
+MUSCLE se ejecuta cada vez y regenera los alineamientos de `resultados/`. Las secuencias solo se descargan si no existe `datos/citocromo_c_8especies.fasta`.
 
 ## Decisiones y notas
 
 - **Identificadores.** Las secuencias usan nombres cortos sin tildes (`Chimpance`, `Raton`, `Atun`); la accesión de UniProt va en la descripción.
-- **UPGMA de Biopython.** `DistanceTreeConstructor.upgma` promedia las distancias de dos grupos sin ponderar por su tamaño, así que en realidad calcula WPGMA. scikit-learn (`linkage="average"`) sí hace UPGMA. El cuaderno lo comprueba con scipy.
+- **UPGMA de Biopython.** `DistanceTreeConstructor.upgma` promedia las distancias de dos grupos sin ponderar por su tamaño, así que en realidad calcula WPGMA. scikit-learn (`linkage="average"`) sí hace UPGMA.
 - **Alturas.** scipy y scikit-learn representan cada unión a la altura de la distancia entre grupos; Biopython, a la mitad.
 - **NJ.** Se enraíza con la levadura como grupo externo.
 - **Hipermutado.** Semilla fija (`random.seed(42)`): 29 de 105 posiciones cambiadas.
